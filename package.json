@@ -1,0 +1,28 @@
+{
+  "name": "wechat-publish-skill",
+  "version": "1.0.0",
+  "description": "微信公众号一站式发布工具 - Markdown转HTML、图片生成上传、草稿发布",
+  "keywords": [
+    "wechat",
+    "公众号",
+    "发布",
+    "markdown",
+    "html",
+    "图片生成",
+    "自动化"
+  ],
+  "author": "Jarrett",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sword-song456/wechat-publish-skill"
+  },
+  "bugs": {
+    "url": "https://github.com/sword-song456/wechat-publish-skill/issues"
+  },
+  "homepage": "https://github.com/sword-song456/wechat-publish-skill#readme",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {}
+}
