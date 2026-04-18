@@ -195,6 +195,68 @@ bash upload-image.sh /path/to/content.jpg content
 3. **留白充足**：段落间距15px、图片上下15px、分割线上下30px
 4. **手机优先**：所有尺寸和间距都针对手机端优化
 
+## 常见问题与解决方案
+
+### URL 显示异常（字符被空格分隔）
+
+**问题描述：**
+在公众号后台预览时，URL 显示为 `h t t p s : / / g i t h u b . c o m / . . .`，字符之间被空格分隔。
+
+**原因：**
+微信公众号编辑器会对长文本进行自动分词和换行处理，普通 `<p>` 标签中的 URL 会被当作普通文本处理。
+
+**解决方案：**
+使用 `<code>` 标签包裹 URL，微信会将其视为代码块，不进行分词：
+
+```html
+<!-- ❌ 错误：会被分词 -->
+<p>GitHub 地址：https://github.com/xxx/xxx</p>
+
+<!-- ❌ 错误：white-space: nowrap 会让空格更明显 -->
+<p>GitHub 地址：<span style="white-space: nowrap;">https://github.com/xxx/xxx</span></p>
+
+<!-- ✅ 正确：使用 code 标签 -->
+<p>GitHub 地址：<code style="background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-size: 14px; color: #00a3a4;">https://github.com/xxx/xxx</code></p>
+```
+
+**样式说明：**
+- `background: #f5f5f5` — 浅灰背景，区分普通文本
+- `padding: 2px 6px` — 内边距，让背景不贴边
+- `border-radius: 3px` — 圆角，更美观
+- `font-size: 14px` — 略小于正文，符合代码块习惯
+- `color: #00a3a4` — 青色主题色，保持视觉统一
+
+**适用场景：**
+- GitHub 仓库地址
+- 文档链接
+- API 接口地址
+- 任何需要完整显示的长 URL
+
+### 千问 API Key 失效或不支持同步调用
+
+**问题描述：**
+- `InvalidApiKey` — API Key 无效
+- `AccessDenied: current user api does not support synchronous calls` — 不支持同步调用
+
+**解决方案：**
+1. 检查 API Key 是否过期或被撤销
+2. 如果只支持异步调用，使用以下流程：
+
+```bash
+# 1. 提交异步任务
+curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis" \
+  -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+  -H "X-DashScope-Async: enable" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"wanx-v1","input":{"prompt":"描述"},"parameters":{"size":"1024*1024"}}'
+# 返回 task_id
+
+# 2. 等待 10-30 秒后查询结果
+curl -X GET "https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}" \
+  -H "Authorization: Bearer $DASHSCOPE_API_KEY"
+# 返回图片 URL
+```
+
 ## 注意事项
 
 - 草稿上传后需在**公众号后台**手动预览和发布，API 不支持直接发布
@@ -204,6 +266,7 @@ bash upload-image.sh /path/to/content.jpg content
 - HTML 内容使用内联样式，兼容微信公众号渲染
 - 千问生成的图片 URL 有效期仅 24 小时，脚本会自动下载并上传到微信
 - **作者署名**：默认使用 "Jarrett"
+- **URL 显示**：长 URL 必须用 `<code>` 标签包裹，避免被自动分词
 
 ## Scripts
 
