@@ -3,7 +3,7 @@
 # 用法: upload-image.sh <图片路径> [type]
 # type: thumb (封面图，默认) | content (正文图片)
 
-ACCESS_TOKEN=$(bash /root/.openclaw/workspace/skills/wechat-publish/scripts/get-token.sh)
+ACCESS_TOKEN=$(bash $(dirname "$0")/get-token.sh)
 IMAGE_FILE="$1"
 TYPE="${2:-thumb}"
 
